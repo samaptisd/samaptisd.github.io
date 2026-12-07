@@ -158,9 +158,29 @@
     var ctx = canvas.getContext("2d");
     var width = 0;
     var height = 0;
-    var nodes = [];
+    var stars = [];
     var raf = null;
-    var mouse = { x: -9999, y: -9999 };
+    var pointer = { x: 0, y: 0 };
+
+    var makeStars = function () {
+      var count = Math.min(340, Math.max(90, Math.floor((width * height) / 4200)));
+      stars = [];
+      for (var i = 0; i < count; i++) {
+        var depth = Math.random();
+        stars.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 0.4 + Math.random() * (depth > 0.8 ? 1.9 : 0.9),
+          a: 0.25 + Math.random() * 0.6,
+          tw: 0.4 + Math.random() * 1.9,
+          ph: Math.random() * Math.PI * 2,
+          vx: (Math.random() - 0.5) * 0.06,
+          vy: (Math.random() - 0.5) * 0.06,
+          depth: depth,
+          color: depth > 0.78 ? "205,190,255" : depth > 0.42 ? "160,180,255" : "255,255,255"
+        });
+      }
+    };
 
     var resize = function () {
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -170,73 +190,41 @@
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = Math.min(80, Math.max(30, Math.floor((width * height) / 20000)));
-      nodes = [];
-      for (var i = 0; i < count; i++) {
-        nodes.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.4,
-          vy: (Math.random() - 0.5) * 0.4,
-          r: Math.random() * 1.6 + 0.8
-        });
-      }
+      pointer.x = width / 2;
+      pointer.y = height / 2;
+      makeStars();
     };
 
-    var draw = function () {
+    var draw = function (now) {
       ctx.clearRect(0, 0, width, height);
+      var t = now * 0.001;
+      var px = width > 0 ? ((pointer.x - width / 2) / width) * 18 : 0;
+      var py = height > 0 ? ((pointer.y - height / 2) / height) * 18 : 0;
 
-      for (var i = 0; i < nodes.length; i++) {
-        var a = nodes[i];
-        a.x += a.vx;
-        a.y += a.vy;
-        if (a.x < 0 || a.x > width) a.vx *= -1;
-        if (a.y < 0 || a.y > height) a.vy *= -1;
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        if (s.x < -2) s.x = width + 2;
+        else if (s.x > width + 2) s.x = -2;
+        if (s.y < -2) s.y = height + 2;
+        else if (s.y > height + 2) s.y = -2;
 
-        var dxm = a.x - mouse.x;
-        var dym = a.y - mouse.y;
-        var dm = Math.sqrt(dxm * dxm + dym * dym);
-        if (dm < 140 && dm > 0.1) {
-          var force = ((140 - dm) / 140) * 0.7;
-          a.x += (dxm / dm) * force;
-          a.y += (dym / dm) * force;
+        var alpha = s.a * (0.55 + 0.45 * Math.sin(t * s.tw + s.ph));
+        var ox = px * s.depth;
+        var oy = py * s.depth;
+        if (s.r > 1.5) {
+          ctx.shadowBlur = 12;
+          ctx.shadowColor = "rgba(" + s.color + ",0.9)";
+        } else {
+          ctx.shadowBlur = 0;
         }
-
         ctx.beginPath();
-        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(130,195,255,0.6)";
+        ctx.fillStyle = "rgba(" + s.color + "," + alpha.toFixed(3) + ")";
+        ctx.arc(s.x + ox, s.y + oy, s.r, 0, Math.PI * 2);
         ctx.fill();
       }
-
-      for (var j = 0; j < nodes.length; j++) {
-        var n1 = nodes[j];
-        for (var k = j + 1; k < nodes.length; k++) {
-          var n2 = nodes[k];
-          var dx = n1.x - n2.x;
-          var dy = n1.y - n2.y;
-          var d = Math.sqrt(dx * dx + dy * dy);
-          if (d < 132) {
-            ctx.strokeStyle = "rgba(120,175,255," + (1 - d / 132) * 0.22 + ")";
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(n1.x, n1.y);
-            ctx.lineTo(n2.x, n2.y);
-            ctx.stroke();
-          }
-        }
-        var dxM = n1.x - mouse.x;
-        var dyM = n1.y - mouse.y;
-        var dM = Math.sqrt(dxM * dxM + dyM * dyM);
-        if (dM < 170) {
-          ctx.strokeStyle = "rgba(34,211,238," + (1 - dM / 170) * 0.35 + ")";
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(n1.x, n1.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.stroke();
-        }
-      }
-
+      ctx.shadowBlur = 0;
       raf = requestAnimationFrame(draw);
     };
 
@@ -260,12 +248,12 @@
     });
     window.addEventListener("mousemove", function (e) {
       var rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
     });
     window.addEventListener("mouseout", function () {
-      mouse.x = -9999;
-      mouse.y = -9999;
+      pointer.x = width / 2;
+      pointer.y = height / 2;
     });
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) stop();
