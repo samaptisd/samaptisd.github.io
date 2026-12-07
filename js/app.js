@@ -316,6 +316,58 @@
     });
   }
 
+  var heroEl = document.querySelector(".hero");
+  var heroPortrait = document.querySelector(".hero-portrait-wrap");
+  var heroInfoEl = document.querySelector(".hero-info");
+  var heroParallaxQueued = false;
+
+  if (heroEl && !reducedMotion) {
+    for (var sparkIndex = 0; sparkIndex < 14; sparkIndex++) {
+      var spark = document.createElement("span");
+      spark.className = "hero-spark";
+      spark.setAttribute("aria-hidden", "true");
+      spark.style.left = (Math.random() * 100).toFixed(2) + "%";
+      spark.style.setProperty("--dx", (Math.random() * 60 - 30).toFixed(1) + "px");
+      spark.style.setProperty("--dur", (7 + Math.random() * 7).toFixed(2) + "s");
+      spark.style.setProperty("--delay", (-Math.random() * 7).toFixed(2) + "s");
+      spark.style.setProperty("--size", (2 + Math.random() * 3).toFixed(1) + "px");
+      heroEl.appendChild(spark);
+    }
+  }
+
+  function heroParallax() {
+    if (!heroEl || reducedMotion) return;
+    var rect = heroEl.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    if (rect.bottom <= 0 || rect.top >= vh) return;
+    var progress = Math.min(Math.max(-rect.top / Math.max(rect.height, 1), 0), 1);
+    if (heroPortrait) {
+      var portraitScale = 1 + progress * 0.05;
+      heroPortrait.style.transform =
+        "translate3d(0," + (progress * 54).toFixed(1) + "px,0) scale(" + portraitScale.toFixed(3) + ")";
+    }
+    if (heroInfoEl) {
+      var wipe = Math.min(Math.max((progress - 0.4) / 0.6, 0), 1);
+      if (wipe > 0) {
+        heroInfoEl.style.clipPath = "inset(0 0 " + (wipe * 100).toFixed(1) + "% 0)";
+        heroInfoEl.style.opacity = (1 - wipe * 0.4).toFixed(2);
+      } else {
+        heroInfoEl.style.clipPath = "";
+        heroInfoEl.style.opacity = "";
+      }
+      heroInfoEl.style.transform = "translate3d(0," + (progress * -16).toFixed(1) + "px,0)";
+    }
+  }
+
+  function requestHeroParallax() {
+    if (heroParallaxQueued || reducedMotion) return;
+    heroParallaxQueued = true;
+    requestAnimationFrame(function () {
+      heroParallax();
+      heroParallaxQueued = false;
+    });
+  }
+
   var nav = document.getElementById("nav");
   var scrollBar = document.getElementById("scrollBar");
   var toTop = document.getElementById("toTop");
@@ -329,6 +381,7 @@
       var pct = docH > 0 ? Math.min((st / docH) * 100, 100) : 0;
       scrollBar.style.width = pct + "%";
     }
+    requestHeroParallax();
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();

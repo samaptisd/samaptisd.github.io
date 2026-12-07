@@ -23,7 +23,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/modern.css">
-<noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}</style></noscript>
+<noscript><style>
+[data-reveal]{opacity:1 !important;transform:none !important}
+.hero-name .line-inner,.hero-tagline>span,.hero-features li,.hf-icon,.hero-contact,.hero-figure{opacity:1 !important;transform:none !important;clip-path:none !important;filter:none !important}
+.hero-portrait-ring{opacity:1 !important;transform:translateX(-50%) scale(1) !important}
+</style></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -113,14 +117,17 @@
   <div class="aurora aurora-2" aria-hidden="true"></div>
   <div class="aurora aurora-3" aria-hidden="true"></div>
   <div class="container hero-split">
-    <div class="hero-portrait-wrap" data-reveal>
+    <div class="hero-portrait-wrap">
       <div class="hero-portrait-glow" aria-hidden="true"></div>
       <div class="hero-portrait-ring" aria-hidden="true"></div>
       <img src="images/bg_1.png" alt="Samapti Dikshit — Digital Transformation and Data Automation Consultant" class="hero-figure" width="370" height="675" loading="eager">
     </div>
-    <div class="hero-info" data-reveal>
-      <h1 class="hero-name">Samapti Dikshit</h1>
-      <p class="hero-tagline"><span>Digital Transformation</span><span class="sep">|</span><span>Data Automation</span><span class="sep">|</span><span>Project &amp; Process Management</span></p>
+    <div class="hero-info">
+      <h1 class="hero-name">
+        <span class="line-mask"><span class="line-inner">Samapti</span></span>
+        <span class="line-mask"><span class="line-inner">Dikshit</span></span>
+      </h1>
+      <p class="hero-tagline"><span class="tl-phrase">Digital Transformation</span><span class="sep">|</span><span class="tl-phrase">Data Automation</span><span class="sep">|</span><span class="tl-phrase">Project &amp; Process Management</span></p>
       <ul class="hero-features">
         <li>
           <span class="hf-icon"><svg class="icon" aria-hidden="true"><use href="#i-flow"></use></svg></span>

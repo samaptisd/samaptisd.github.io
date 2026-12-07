@@ -378,18 +378,52 @@ section[id] { scroll-margin-top: 90px; }
   animation: breatheGlow 9s ease-in-out infinite;
 }
 @keyframes breatheGlow { 50% { transform: translateX(-50%) scale(1.08); opacity: 0.82; } }
+.hero-portrait-wrap::before {
+  content: "";
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  width: min(118%, 540px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: conic-gradient(from 30deg, rgba(53, 224, 214, 0) 0deg, rgba(53, 224, 214, 0.5) 90deg, rgba(88, 160, 255, 0.22) 150deg, rgba(53, 224, 214, 0) 250deg);
+  filter: blur(48px);
+  opacity: 0.45;
+  z-index: 0;
+  pointer-events: none;
+  animation: auraSpin 24s linear infinite;
+}
+@keyframes auraSpin { to { transform: translateX(-50%) rotate(360deg); } }
 .hero-portrait-ring {
   position: absolute;
   top: 10%;
   left: 50%;
   width: min(84%, 380px);
   aspect-ratio: 1;
-  transform: translateX(-50%);
-  border: 1px solid rgba(53, 224, 214, 0.22);
+  transform: translateX(-50%) scale(0.82);
+  border: 1px solid rgba(53, 224, 214, 0.26);
   border-radius: 50%;
+  opacity: 0;
   z-index: 0;
   pointer-events: none;
+  animation: heroRingIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
 }
+@keyframes heroRingIn {
+  from { opacity: 0; transform: translateX(-50%) scale(0.82); }
+  to { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+.hero-portrait-ring::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg, transparent 0deg, transparent 286deg, rgba(95, 240, 238, 0.95) 336deg, transparent 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 1px));
+  animation: ringSpin 7s linear infinite;
+}
+@keyframes ringSpin { to { transform: rotate(360deg); } }
 .hero-portrait-wrap::after {
   content: "";
   position: absolute;
@@ -497,6 +531,106 @@ section[id] { scroll-margin-top: 90px; }
 .hero-contact a { color: #dbe8ea; transition: color 0.2s; }
 .hero-contact a:hover { color: #5ff0ee; }
 .hero-contact .sep-dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(53, 224, 214, 0.55); }
+
+@keyframes heroLineUp {
+  from { transform: translateY(115%); }
+  to { transform: translateY(0); }
+}
+@keyframes heroWipeIn {
+  from { opacity: 0; transform: translateY(10px); clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); }
+}
+@keyframes heroBlurUp {
+  from { opacity: 0; transform: translateY(26px); filter: blur(6px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes heroIconPop {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes heroFigureIn {
+  from { opacity: 0; transform: translateY(28px) scale(1.05); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes sparkFloat {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.6); }
+  12% { opacity: 0.9; }
+  82% { opacity: 0.45; }
+  100% { opacity: 0; transform: translate3d(var(--dx, 20px), -104vh, 0) scale(1); }
+}
+
+.hero-name .line-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.hero-name .line-inner {
+  display: inline-block;
+  animation: heroLineUp 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-name .line-mask:nth-of-type(1) .line-inner { animation-delay: 0.45s; }
+.hero-name .line-mask:nth-of-type(2) .line-inner { animation-delay: 0.58s; }
+
+.hero-tagline > span {
+  display: inline-block;
+  animation: heroWipeIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-tagline > span:nth-child(1) { animation-delay: 0.7s; }
+.hero-tagline > span:nth-child(2) { animation-delay: 0.78s; }
+.hero-tagline > span:nth-child(3) { animation-delay: 0.82s; }
+.hero-tagline > span:nth-child(4) { animation-delay: 0.9s; }
+.hero-tagline > span:nth-child(5) { animation-delay: 0.94s; }
+
+.hero-features li {
+  animation: heroBlurUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-features li:nth-child(1) { animation-delay: 0.95s; }
+.hero-features li:nth-child(2) { animation-delay: 1.07s; }
+.hero-features li:nth-child(3) { animation-delay: 1.19s; }
+
+.hf-icon {
+  animation: heroIconPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.hero-features li:nth-child(1) .hf-icon { animation-delay: 1.05s; }
+.hero-features li:nth-child(2) .hf-icon { animation-delay: 1.17s; }
+.hero-features li:nth-child(3) .hf-icon { animation-delay: 1.29s; }
+
+.hero-contact {
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.35s both;
+}
+
+.hero-portrait-wrap {
+  animation: heroFadeIn 1.3s ease 0.1s both;
+}
+
+.hero-figure {
+  animation: heroFigureIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.hero-spark {
+  position: absolute;
+  bottom: -12px;
+  width: var(--size, 4px);
+  height: var(--size, 4px);
+  border-radius: 50%;
+  background: rgba(95, 240, 238, 0.85);
+  box-shadow: 0 0 8px rgba(95, 240, 238, 0.7);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  animation: sparkFloat var(--dur, 10s) linear var(--delay, 0s) infinite;
+}
+
 .status-pill {
   display: inline-flex;
   align-items: center;
@@ -1260,5 +1394,18 @@ section[id] { scroll-margin-top: 90px; }
     transition-duration: 0.001ms !important;
   }
   [data-reveal] { opacity: 1; transform: none; }
+  .hero-name .line-inner,
+  .hero-tagline > span,
+  .hero-features li,
+  .hf-icon,
+  .hero-contact,
+  .hero-figure {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  .hero-features li { filter: none !important; }
+  .hero-portrait-ring { opacity: 1 !important; transform: translateX(-50%) scale(1) !important; }
+  .hero-portrait-ring::before { animation: none !important; }
   #neuralCanvas { display: none; }
 }
