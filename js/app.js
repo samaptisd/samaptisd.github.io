@@ -72,6 +72,16 @@
     });
   }
 
+  var skillsTrack = document.getElementById("skillsCardsTrack");
+  if (skillsTrack) {
+    var skillsRun = skillsTrack.querySelector(".skills-cards-run");
+    if (skillsRun) {
+      var skillsClone = skillsRun.cloneNode(true);
+      skillsClone.setAttribute("aria-hidden", "true");
+      skillsTrack.appendChild(skillsClone);
+    }
+  }
+
   var counters = Array.prototype.slice.call(document.querySelectorAll(".count"));
   function runCounter(el) {
     var target = parseFloat(el.getAttribute("data-count") || "0");
