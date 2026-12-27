@@ -82,8 +82,17 @@
   backdrop-filter: blur(10px)
 }
 
+.hash-span {
+  padding-bottom: 40px
+}
+
 .robot-mount {
-  height: 420px
+  position: relative;
+  width: 100%;
+  height: 420px;
+  margin-top: 2.5rem;
+  border-radius: 1rem;
+  overflow: hidden
 }
 
 @media (min-width: 640px) {
