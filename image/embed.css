@@ -89,10 +89,13 @@
 .robot-mount {
   position: relative;
   width: 100%;
-  height: 420px;
   margin-top: 2.5rem;
   border-radius: 1rem;
   overflow: hidden
+}
+
+.robot-mount .robot-embed {
+  height: 420px
 }
 
 .kb-wrap {
