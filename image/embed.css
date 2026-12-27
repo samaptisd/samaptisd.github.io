@@ -83,7 +83,7 @@
 }
 
 .hash-span {
-  padding-bottom: 40px
+  padding-bottom: 0
 }
 
 .robot-mount {
@@ -93,12 +93,6 @@
   margin-top: 2.5rem;
   border-radius: 1rem;
   overflow: hidden
-}
-
-@media (min-width: 640px) {
-  .robot-mount {
-    height: 560px
-  }
 }
 
 .kb-wrap {
