@@ -82,6 +82,16 @@
   backdrop-filter: blur(10px)
 }
 
+.robot-mount {
+  height: 420px
+}
+
+@media (min-width: 640px) {
+  .robot-mount {
+    height: 560px
+  }
+}
+
 .kb-wrap {
   position: relative;
   overflow: hidden
