@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon robot</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <div class="brand">KAM.SOFTWARE</div>
+  <canvas id="c" aria-label="3D model of a neon robot in a hoodie"></canvas>
+  <nav>
+    <div id="anims" class="row" aria-label="Animations"></div>
+    <div class="row">
+      <button id="follow" aria-pressed="true">Follow cursor</button>
+      <button id="spin" aria-pressed="false">360° spin</button>
+      <button id="reset">Reset</button>
+      <label>Speed <input id="speed" type="range" min="0.4" max="1.8" step="0.1" value="1"></label>
+    </div>
+  </nav>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+
+</html>

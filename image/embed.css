@@ -1,0 +1,121 @@
+.robot-embed {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1rem;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 85%, rgba(90, 40, 160, .35), transparent 65%),
+    linear-gradient(180deg, #0a0618 0%, #05030d 100%);
+  font: 13px system-ui, sans-serif;
+  color: #e8e8f2
+}
+
+.robot-embed canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab
+}
+
+.robot-embed canvas:active {
+  cursor: grabbing
+}
+
+.robot-embed nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  padding: 0 12px;
+  z-index: 2
+}
+
+.robot-embed .row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center
+}
+
+.robot-embed button {
+  font: inherit;
+  color: #e8e8f2;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 999px;
+  padding: 7px 13px;
+  backdrop-filter: blur(10px);
+  cursor: pointer
+}
+
+.robot-embed button:hover {
+  background: rgba(255, 255, 255, .14)
+}
+
+.robot-embed button[aria-pressed="true"] {
+  background: #f2f2fa;
+  color: #14142a;
+  border-color: transparent
+}
+
+.robot-embed button:focus-visible {
+  outline: 2px solid #8f7bff;
+  outline-offset: 2px
+}
+
+.robot-embed label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(232, 232, 242, .75);
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 999px;
+  padding: 6px 12px;
+  backdrop-filter: blur(10px)
+}
+
+.kb-wrap {
+  position: relative;
+  overflow: hidden
+}
+
+.kb-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: kb-drift 16s ease-in-out infinite alternate;
+  transform-origin: center
+}
+
+@keyframes kb-drift {
+  from {
+    transform: scale(1.04) translate(0, 0)
+  }
+
+  to {
+    transform: scale(1.16) translate(-1.5%, -2%)
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kb-wrap img {
+    animation: none
+  }
+}
+
+.robot-embed.rm-robot-mount-hero nav {
+  display: none
+}
+
+.robot-embed input[type="range"] {
+  width: 90px;
+  accent-color: #8f7bff
+}
